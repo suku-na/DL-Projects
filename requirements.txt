@@ -1,0 +1,7 @@
+tensorflow
+pandas
+numpy
+matplotlib
+scikit-learn
+tensorboard    #to check how loss value is reducing with time or every epoch
+streamlit
