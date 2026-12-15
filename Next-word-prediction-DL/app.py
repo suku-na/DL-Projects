@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pickle
 import numpy as np
@@ -5,12 +6,14 @@ from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 model = load_model(
-    "nextword_model.keras",
+    os.path.join(BASE_DIR, "nextword_model.keras"),
     compile=False
 )
 
-with open('tokenizer.pkl','rb') as file:
+with open(os.path.join(BASE_DIR, "tokenizer.pkl"), "rb") as file:
     tokenizer = pickle.load(file)
 
  # reverse_index just makes our prediction look more human readable. then tex+= makes appended data.
